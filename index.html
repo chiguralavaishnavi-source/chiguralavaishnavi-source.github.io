@@ -1,0 +1,1097 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Vaishnavi Chigurala | Portfolio</title>
+  
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+  
+  <link href="https://unpkg.com/aos@2.3.1/dist/aos.css" rel="stylesheet">
+
+  <style>
+    :root {
+      --primary: #1e56a0;
+      --primary-dark: #163172;
+      --primary-light: #f0f5ff;
+      --secondary: #0f172a;
+      --accent: #0d9488;
+      --accent-light: #ccfbf1;
+      --text-main: #334155;
+      --text-muted: #64748b;
+      --bg-main: #f8fafc;
+      --bg-card: #ffffff;
+      --border: #e2e8f0;
+      --radius: 12px;
+      --shadow-sm: 0 1px 3px rgba(0,0,0,0.05);
+      --shadow-md: 0 4px 12px -2px rgba(0,0,0,0.06);
+      --shadow-lg: 0 12px 28px -4px rgba(30,86,160,0.08);
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      font-family: 'Inter', system-ui, -apple-system, sans-serif;
+      background-color: var(--bg-main);
+      color: var(--text-main);
+      line-height: 1.6;
+      -webkit-font-smoothing: antialiased;
+      overflow-x: hidden;
+    }
+
+    h1, h2, h3, h4 {
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      color: var(--secondary);
+      font-weight: 700;
+      line-height: 1.25;
+    }
+
+    a {
+      color: var(--primary);
+      text-decoration: none;
+      transition: all 0.25s ease;
+    }
+
+    a:hover {
+      color: var(--primary-dark);
+    }
+
+    .container {
+      max-width: 1100px;
+      margin: 0 auto;
+      padding: 0 1.5rem;
+    }
+
+    /* --- NAVIGATION --- */
+    nav {
+      position: sticky;
+      top: 0;
+      background: rgba(255, 255, 255, 0.9);
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+      z-index: 1000;
+      border-bottom: 1px solid var(--border);
+      padding: 1rem 0;
+      transition: all 0.3s ease;
+    }
+
+    .nav-container {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    .logo {
+      font-weight: 800;
+      font-size: 1.25rem;
+      color: var(--secondary);
+      letter-spacing: -0.3px;
+    }
+
+    .logo span {
+      color: var(--primary);
+    }
+
+    .nav-links {
+      display: flex;
+      gap: 1.5rem;
+      list-style: none;
+    }
+
+    .nav-links a {
+      font-size: 0.9rem;
+      font-weight: 600;
+      color: var(--text-muted);
+      position: relative;
+    }
+
+    .nav-links a::after {
+      content: '';
+      position: absolute;
+      width: 0;
+      height: 2px;
+      bottom: -4px;
+      left: 0;
+      background-color: var(--primary);
+      transition: width 0.3s ease;
+    }
+
+    .nav-links a:hover {
+      color: var(--primary);
+    }
+
+    .nav-links a:hover::after {
+      width: 100%;
+    }
+
+    /* --- HERO SECTION --- */
+    .hero {
+      padding: 4.5rem 0 3.5rem;
+      background: radial-gradient(circle at top right, rgba(30, 86, 160, 0.05), transparent 50%),
+                  radial-gradient(circle at bottom left, rgba(13, 148, 136, 0.05), transparent 50%);
+      border-bottom: 1px solid var(--border);
+      position: relative;
+    }
+
+    .welcome-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.5rem;
+      background: var(--primary-light);
+      color: var(--primary-dark);
+      font-weight: 700;
+      font-size: 0.85rem;
+      letter-spacing: 0.5px;
+      padding: 0.4rem 1rem;
+      border-radius: 20px;
+      margin-bottom: 1.25rem;
+      border: 1px solid rgba(30, 86, 160, 0.15);
+    }
+
+    .hero-content h1 {
+      font-size: 2.8rem;
+      letter-spacing: -1px;
+      margin-bottom: 0.5rem;
+      color: var(--secondary);
+    }
+
+    .hero-subtitle {
+      font-size: 1.15rem;
+      color: var(--primary);
+      font-weight: 600;
+      margin-bottom: 1.75rem;
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+      flex-wrap: wrap;
+    }
+
+    .contact-bar {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.85rem;
+    }
+
+    .contact-item {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.5rem;
+      font-size: 0.88rem;
+      font-weight: 500;
+      color: var(--text-main);
+      background: var(--bg-card);
+      padding: 0.55rem 1.1rem;
+      border-radius: 30px;
+      border: 1px solid var(--border);
+      box-shadow: var(--shadow-sm);
+      transition: all 0.25s ease;
+    }
+
+    .contact-item:hover {
+      transform: translateY(-2px);
+      box-shadow: var(--shadow-md);
+      border-color: var(--primary);
+    }
+
+    .contact-item i {
+      color: var(--primary);
+    }
+
+    /* --- SECTION GENERAL --- */
+    section {
+      padding: 4rem 0;
+    }
+
+    .section-title {
+      font-size: 1.85rem;
+      margin-bottom: 0.35rem;
+      position: relative;
+    }
+
+    .section-subtitle {
+      color: var(--text-muted);
+      font-size: 0.98rem;
+      margin-bottom: 2.25rem;
+    }
+
+    .grid-2 {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+      gap: 1.75rem;
+    }
+
+    /* --- CARD COMPONENT --- */
+    .card {
+      background: var(--bg-card);
+      border-radius: var(--radius);
+      border: 1px solid var(--border);
+      padding: 1.85rem;
+      box-shadow: var(--shadow-sm);
+      transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+    }
+
+    .card:hover {
+      transform: translateY(-4px);
+      box-shadow: var(--shadow-lg);
+      border-color: rgba(30, 86, 160, 0.25);
+    }
+
+    /* --- FEATURED RESEARCH SECTION --- */
+    .research-card {
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-left: 5px solid var(--primary);
+      border-radius: var(--radius);
+      padding: 2.25rem;
+      box-shadow: var(--shadow-md);
+      transition: all 0.3s ease;
+    }
+
+    .research-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.4rem;
+      background: var(--primary-light);
+      color: var(--primary);
+      font-weight: 700;
+      font-size: 0.78rem;
+      text-transform: uppercase;
+      letter-spacing: 0.5px;
+      padding: 0.35rem 0.85rem;
+      border-radius: 20px;
+      margin-bottom: 1rem;
+    }
+
+    .patent-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.4rem;
+      background: var(--accent-light);
+      color: var(--accent);
+      font-weight: 700;
+      font-size: 0.78rem;
+      text-transform: uppercase;
+      letter-spacing: 0.5px;
+      padding: 0.35rem 0.85rem;
+      border-radius: 20px;
+      margin-bottom: 1rem;
+      margin-left: 0.5rem;
+    }
+
+    .research-title {
+      font-size: 1.45rem;
+      margin-bottom: 0.5rem;
+      color: var(--secondary);
+      line-height: 1.35;
+    }
+
+    .research-meta {
+      font-size: 0.9rem;
+      color: var(--text-muted);
+      margin-bottom: 1.5rem;
+    }
+
+    .patent-details-box {
+      background: #f0fdf4;
+      border: 1px solid #bbf7d0;
+      border-radius: 8px;
+      padding: 1.25rem;
+      margin-bottom: 1.5rem;
+    }
+
+    .patent-details-box h4 {
+      color: #166534;
+      font-size: 1rem;
+      margin-bottom: 0.75rem;
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+    }
+
+    .patent-details-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+      gap: 0.75rem;
+      font-size: 0.88rem;
+      color: #14532d;
+    }
+
+    .patent-details-item strong {
+      display: block;
+      color: #166534;
+      font-size: 0.8rem;
+      text-transform: uppercase;
+      letter-spacing: 0.5px;
+    }
+
+    .research-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+      gap: 1.25rem;
+      margin-top: 1.5rem;
+    }
+
+    .research-box {
+      background: #f8fafc;
+      padding: 1.25rem;
+      border-radius: 8px;
+      border: 1px solid var(--border);
+      transition: all 0.25s ease;
+    }
+
+    .research-box:hover {
+      background: #ffffff;
+      box-shadow: var(--shadow-sm);
+      border-color: var(--primary);
+    }
+
+    .research-box h4 {
+      font-size: 0.98rem;
+      margin-bottom: 0.5rem;
+      color: var(--primary-dark);
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+    }
+
+    .research-box p {
+      font-size: 0.9rem;
+      color: var(--text-main);
+      line-height: 1.55;
+    }
+
+    /* --- ANIMATED RESEARCH WORKFLOW --- */
+    .workflow-container {
+      margin-top: 2rem;
+      padding: 1.5rem;
+      background: #f1f5f9;
+      border-radius: var(--radius);
+      border: 1px dashed #cbd5e1;
+    }
+
+    .workflow-title {
+      font-size: 0.9rem;
+      font-weight: 700;
+      color: var(--text-muted);
+      text-transform: uppercase;
+      letter-spacing: 0.5px;
+      margin-bottom: 1.25rem;
+      text-align: center;
+    }
+
+    .workflow-steps {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: center;
+      gap: 0.75rem;
+    }
+
+    .workflow-step {
+      background: var(--bg-card);
+      padding: 0.6rem 1.1rem;
+      border-radius: 8px;
+      font-size: 0.85rem;
+      font-weight: 600;
+      color: var(--secondary);
+      border: 1px solid var(--border);
+      box-shadow: var(--shadow-sm);
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+      transition: all 0.3s ease;
+    }
+
+    .workflow-step:hover {
+      border-color: var(--primary);
+      transform: translateY(-2px);
+    }
+
+    .workflow-arrow {
+      color: var(--primary);
+      font-size: 0.85rem;
+    }
+
+    /* --- TIMELINE --- */
+    .timeline {
+      position: relative;
+      border-left: 2px solid #cbd5e1;
+      padding-left: 1.5rem;
+      margin-left: 0.5rem;
+    }
+
+    .timeline-item {
+      position: relative;
+      margin-bottom: 2rem;
+    }
+
+    .timeline-item:last-child {
+      margin-bottom: 0;
+    }
+
+    .timeline-dot {
+      position: absolute;
+      left: -2.05rem;
+      top: 0.25rem;
+      width: 1rem;
+      height: 1rem;
+      border-radius: 50%;
+      background: var(--primary);
+      border: 3px solid #ffffff;
+      box-shadow: 0 0 0 2px var(--primary);
+      transition: all 0.3s ease;
+    }
+
+    .timeline-item:hover .timeline-dot {
+      background: var(--accent);
+      box-shadow: 0 0 0 2px var(--accent);
+      transform: scale(1.15);
+    }
+
+    .timeline-title {
+      font-size: 1.1rem;
+      margin-bottom: 0.15rem;
+    }
+
+    .timeline-company {
+      font-weight: 600;
+      color: var(--accent);
+      font-size: 0.9rem;
+      margin-bottom: 0.25rem;
+    }
+
+    .timeline-date {
+      font-size: 0.82rem;
+      color: var(--text-muted);
+      margin-bottom: 0.75rem;
+      font-weight: 500;
+    }
+
+    .timeline-bullets {
+      list-style-type: disc;
+      padding-left: 1.1rem;
+      font-size: 0.9rem;
+    }
+
+    .timeline-bullets li {
+      margin-bottom: 0.4rem;
+      color: var(--text-main);
+    }
+
+    /* --- SKILLS --- */
+    .skill-category-title {
+      font-size: 1.05rem;
+      margin-bottom: 0.75rem;
+      color: var(--secondary);
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+      border-bottom: 1px solid var(--border);
+      padding-bottom: 0.4rem;
+    }
+
+    .skills-tag-group {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.5rem;
+      margin-bottom: 1.5rem;
+    }
+
+    .skill-tag {
+      background: var(--primary-light);
+      color: var(--primary-dark);
+      font-size: 0.82rem;
+      font-weight: 600;
+      padding: 0.35rem 0.75rem;
+      border-radius: 6px;
+      border: 1px solid rgba(30, 86, 160, 0.12);
+      transition: all 0.2s ease;
+    }
+
+    .skill-tag:hover {
+      background: var(--primary);
+      color: #ffffff;
+      transform: translateY(-2px);
+    }
+
+    /* --- ACHIEVEMENTS & INTERESTS --- */
+    .achievement-list {
+      list-style: none;
+    }
+
+    .achievement-list li {
+      display: flex;
+      gap: 0.85rem;
+      align-items: flex-start;
+      margin-bottom: 1.1rem;
+      font-size: 0.9rem;
+    }
+
+    .achievement-icon {
+      background: var(--primary-light);
+      color: var(--primary);
+      width: 32px;
+      height: 32px;
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+      font-size: 0.85rem;
+    }
+
+    .interests-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(160px, 1fr));
+      gap: 1rem;
+    }
+
+    .interest-card {
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      padding: 1.1rem;
+      border-radius: var(--radius);
+      text-align: center;
+      transition: all 0.25s ease;
+    }
+
+    .interest-card:hover {
+      transform: translateY(-3px);
+      border-color: var(--primary);
+      box-shadow: var(--shadow-sm);
+    }
+
+    .interest-card i {
+      font-size: 1.4rem;
+      color: var(--primary);
+      margin-bottom: 0.5rem;
+    }
+
+    .interest-card span {
+      display: block;
+      font-size: 0.85rem;
+      font-weight: 600;
+      color: var(--secondary);
+    }
+
+    /* --- FOOTER & CONNECT --- */
+    .connect-section {
+      background: #ffffff;
+      border-top: 1px solid var(--border);
+      border-bottom: 1px solid var(--border);
+      padding: 4rem 0;
+      text-align: center;
+    }
+
+    .thanks-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.5rem;
+      background: var(--accent-light);
+      color: var(--accent);
+      font-weight: 700;
+      font-size: 0.85rem;
+      letter-spacing: 0.5px;
+      padding: 0.4rem 1rem;
+      border-radius: 20px;
+      margin-bottom: 1rem;
+      border: 1px solid rgba(13, 148, 136, 0.2);
+    }
+
+    .connect-buttons {
+      display: flex;
+      justify-content: center;
+      gap: 1rem;
+      margin-top: 1.75rem;
+      flex-wrap: wrap;
+    }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.5rem;
+      padding: 0.75rem 1.5rem;
+      border-radius: 30px;
+      font-weight: 600;
+      font-size: 0.92rem;
+      transition: all 0.25s ease;
+    }
+
+    .btn-primary {
+      background: var(--primary);
+      color: #ffffff;
+    }
+
+    .btn-primary:hover {
+      background: var(--primary-dark);
+      color: #ffffff;
+      transform: translateY(-2px);
+      box-shadow: var(--shadow-md);
+    }
+
+    .btn-outline {
+      background: transparent;
+      color: var(--secondary);
+      border: 1px solid var(--border);
+    }
+
+    .btn-outline:hover {
+      border-color: var(--primary);
+      color: var(--primary);
+      transform: translateY(-2px);
+      box-shadow: var(--shadow-sm);
+    }
+
+    footer {
+      background: var(--secondary);
+      color: #94a3b8;
+      padding: 2.5rem 0;
+      font-size: 0.85rem;
+      text-align: center;
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      * {
+        animation: none !important;
+        transition: none !important;
+      }
+    }
+
+    @media (max-width: 768px) {
+      .hero-content h1 {
+        font-size: 2.2rem;
+      }
+      .nav-links {
+        display: none;
+      }
+      .research-card {
+        padding: 1.5rem;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <nav>
+    <div class="container nav-container">
+      <div class="logo">Vaishnavi <span>Chigurala</span></div>
+      <ul class="nav-links">
+        <li><a href="#about">About</a></li>
+        <li><a href="#research">Research & Patent</a></li>
+        <li><a href="#experience">Experience</a></li>
+        <li><a href="#skills">Skills</a></li>
+        <li><a href="#education">Education</a></li>
+        <li><a href="#achievements">Achievements</a></li>
+        <li><a href="#connect">Connect</a></li>
+      </ul>
+    </div>
+  </nav>
+
+  <header class="hero" id="about">
+    <div class="container">
+      <div class="hero-content" data-aos="fade-up" data-aos-duration="900">
+        <div class="welcome-badge">
+          <i class="fa-solid fa-hand-wave"></i> Welcome to My Portfolio!
+        </div>
+        <h1>Vaishnavi Chigurala</h1>
+        <div class="hero-subtitle">
+          B.Pharm Graduate | Operations Associate Intern | Regulatory Affairs | Pharmaceutical Research
+        </div>
+        <div class="contact-bar" data-aos="fade-up" data-aos-delay="150" data-aos-duration="900">
+          <div class="contact-item">
+            <i class="fa-solid fa-envelope"></i>
+            <a href="mailto:chiguralavaishnavi@gmail.com">chiguralavaishnavi@gmail.com</a>
+          </div>
+          <div class="contact-item">
+            <i class="fa-solid fa-location-dot"></i>
+            Karimnagar, Telangana
+          </div>
+          <div class="contact-item">
+            <i class="fa-brands fa-linkedin"></i>
+            <a href="https://www.linkedin.com/in/chigurala-vaishnavi-072041283" target="_blank">LinkedIn Profile</a>
+          </div>
+          <div class="contact-item">
+            <i class="fa-solid fa-globe"></i>
+            <a href="https://chiguralavaishnavi.wixsite.com/dewnest" target="_blank">Dew Nest Blog</a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <main class="container">
+
+    <section>
+      <h2 class="section-title" data-aos="fade-right">Professional Overview</h2>
+      <p class="section-subtitle" data-aos="fade-right" data-aos-delay="100">Academic foundation and practical healthcare operational background.</p>
+      
+      <div class="card" data-aos="fade-up" data-aos-duration="800">
+        <p style="font-size: 1rem; color: var(--text-main); line-height: 1.75;">
+          Welcome to my portfolio! I am a B.Pharm graduate from VIPER (affiliated with JNTU), graduating with First Class with Distinction, and currently pursuing an M.Pharm in Regulatory Affairs. My professional background spans end-to-end healthcare operations at ekincare—where I managed high-volume prescription validation, approval workflows, and cross-functional resolution—as well as experimental research resulting in a published patent application. I am passionate about bridging pharmaceutical sciences with regulatory compliance, healthcare operations, and AI-driven healthcare tools.
+        </p>
+      </div>
+    </section>
+
+    <section id="research">
+      <h2 class="section-title" data-aos="fade-right">Featured Research & Patent</h2>
+      <p class="section-subtitle" data-aos="fade-right" data-aos-delay="100">B.Pharm Thesis | Published Indian Patent Application | Neuropharmacology</p>
+
+      <div class="research-card" data-aos="fade-up" data-aos-duration="900">
+        <span class="research-badge"><i class="fa-solid fa-flask"></i> B.Pharm Research Thesis</span>
+        <span class="patent-badge"><i class="fa-solid fa-file-contract"></i> Published Indian Patent</span>
+        
+        <h3 class="research-title">Evaluation of the Neurostimulant and Cognitive-Enhancing Effects of a Polyherbal Formulation Containing Acorus Calamus and Piper Longum in Experimental Animals</h3>
+        <div class="research-meta">
+          <strong>Institution / Applicant:</strong> Vishnu Institute Of Pharmaceutical Education And Research (VIPER)
+        </div>
+
+        <div class="patent-details-box" data-aos="fade-up" data-aos-delay="100">
+          <h4><i class="fa-solid fa-certificate"></i> Indian Patent Application Details</h4>
+          <div class="patent-details-grid">
+            <div class="patent-details-item">
+              <strong>Application No.</strong>
+              202641093461
+            </div>
+            <div class="patent-details-item">
+              <strong>Publication No.</strong>
+              IN202641093461 A1
+            </div>
+            <div class="patent-details-item">
+              <strong>Date of Filing</strong>
+              01-08-2026
+            </div>
+            <div class="patent-details-item">
+              <strong>Publication Date</strong>
+              07-08-2026 (Journal No: 32/2026)
+            </div>
+            <div class="patent-details-item">
+              <strong>International Classification</strong>
+              A61P 25/28, A61K 36/9066, A61K 36/73
+            </div>
+            <div class="patent-details-item">
+              <strong>Inventor</strong>
+              Chigurala Vaishnavi (Co-Inventor)
+            </div>
+          </div>
+        </div>
+
+        <div class="research-grid">
+          <div class="research-box" data-aos="fade-up" data-aos-delay="100">
+            <h4><i class="fa-solid fa-bullseye"></i> Research Objective</h4>
+            <p>Evaluate the neurostimulant and cognitive-enhancing effects of a polyherbal formulation containing <em>Acorus calamus</em> and <em>Piper longum</em> in experimental animal models.</p>
+          </div>
+
+          <div class="research-box" data-aos="fade-up" data-aos-delay="200">
+            <h4><i class="fa-solid fa-paw"></i> Experimental Model</h4>
+            <p>Wistar rats divided into structured experimental groups including control, reference standard, single extract, and combination polyherbal formulation groups.</p>
+          </div>
+
+          <div class="research-box" data-aos="fade-up" data-aos-delay="300">
+            <h4><i class="fa-solid fa-vial"></i> Methodology</h4>
+            <p>Applied standardized behavioral assessment methods including Actophotometer evaluation, T-Maze protocols, and Y-Maze tests for learning acquisition and memory evaluation.</p>
+          </div>
+
+          <div class="research-box" data-aos="fade-up" data-aos-delay="400">
+            <h4><i class="fa-solid fa-magnifying-glass-chart"></i> Research Focus</h4>
+            <p>Evaluated behavioral outcomes associated with locomotor activity, learning acquisition, memory retention, and spontaneous alternation across rodent models.</p>
+          </div>
+        </div>
+
+        <div class="workflow-container" data-aos="fade-up" data-aos-delay="200">
+          <div class="workflow-title">Experimental & Patent Process Workflow</div>
+          <div class="workflow-steps">
+            <div class="workflow-step"><i class="fa-solid fa-mortar-pestle"></i> Polyherbal Formulation</div>
+            <i class="fa-solid fa-chevron-right workflow-arrow"></i>
+            <div class="workflow-step"><i class="fa-solid fa-paw"></i> Experimental Wistar Rats</div>
+            <i class="fa-solid fa-chevron-right workflow-arrow"></i>
+            <div class="workflow-step"><i class="fa-solid fa-clipboard-check"></i> Behavioral Assessment</div>
+            <i class="fa-solid fa-chevron-right workflow-arrow"></i>
+            <div class="workflow-step"><i class="fa-solid fa-stopwatch"></i> Actophotometer</div>
+            <i class="fa-solid fa-chevron-right workflow-arrow"></i>
+            <div class="workflow-step"><i class="fa-solid fa-route"></i> T-Maze & Y-Maze</div>
+            <i class="fa-solid fa-chevron-right workflow-arrow"></i>
+            <div class="workflow-step"><i class="fa-solid fa-file-contract"></i> Patent Filing (IN202641093461 A1)</div>
+          </div>
+        </div>
+
+      </div>
+    </section>
+
+    <section id="experience">
+      <h2 class="section-title" data-aos="fade-right">Healthcare Experience</h2>
+      <p class="section-subtitle" data-aos="fade-right" data-aos-delay="100">Operational workflow support & healthcare coordination.</p>
+
+      <div class="card" data-aos="fade-up" data-aos-duration="800">
+        <div class="timeline">
+          <div class="timeline-item">
+            <div class="timeline-dot"></div>
+            <h3 class="timeline-title">Operations Associate Intern</h3>
+            <div class="timeline-company">ekincare | Hyderabad</div>
+            <div class="timeline-date">March 2026 – April 2026</div>
+            <ul class="timeline-bullets">
+              <li>Managed end-to-end healthcare operations and digital workflow execution across high-volume platforms.</li>
+              <li>Handled order processing and validation requiring meticulous information verification and timely completion.</li>
+              <li>Executed prescription validation, approval, rejection, and exception-handling procedures with precision.</li>
+              <li>Coordinated seamlessly with cross-functional teams to resolve complex operational and workflow issues.</li>
+              <li>Maintained strict adherence to healthcare data security, digital documentation integrity, and privacy compliance.</li>
+              <li>Gained hands-on operational expertise in workflow optimization, accuracy verification, and digital health processes.</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="skills">
+      <h2 class="section-title" data-aos="fade-right">Technical & Professional Skills</h2>
+      <p class="section-subtitle" data-aos="fade-right" data-aos-delay="100">Structured competency map across healthcare, research, and regulatory domains.</p>
+
+      <div class="grid-2">
+        <div class="card" data-aos="fade-up" data-aos-delay="100">
+          <div class="skill-category-title">
+            <i class="fa-solid fa-hospital-user" style="color: var(--primary);"></i> Healthcare Operations
+          </div>
+          <div class="skills-tag-group">
+            <span class="skill-tag">End-to-End Healthcare Operations</span>
+            <span class="skill-tag">Healthcare Workflow Management</span>
+            <span class="skill-tag">High-Volume Order Processing</span>
+            <span class="skill-tag">Prescription Validation</span>
+            <span class="skill-tag">Cross-Functional Resolution</span>
+            <span class="skill-tag">Healthcare Data Handling</span>
+            <span class="skill-tag">Documentation Verification</span>
+            <span class="skill-tag">Process Management</span>
+            <span class="skill-tag">Operational Support</span>
+            <span class="skill-tag">Exception Handling</span>
+            <span class="skill-tag">Digital Healthcare Platforms</span>
+          </div>
+        </div>
+
+        <div class="card" data-aos="fade-up" data-aos-delay="200">
+          <div class="skill-category-title">
+            <i class="fa-solid fa-microscope" style="color: var(--accent);"></i> Pharmaceutical Research & Intellectual Property
+          </div>
+          <div class="skills-tag-group">
+            <span class="skill-tag">Experimental Pharmacology</span>
+            <span class="skill-tag">Patent Application & Drafting</span>
+            <span class="skill-tag">Indian Patent Office Filings</span>
+            <span class="skill-tag">In Vivo Animal Models</span>
+            <span class="skill-tag">Wistar Rat Models</span>
+            <span class="skill-tag">Actophotometer</span>
+            <span class="skill-tag">T-Maze & Y-Maze Protocols</span>
+            <span class="skill-tag">Behavioral Pharmacology</span>
+            <span class="skill-tag">Learning & Memory Assessment</span>
+            <span class="skill-tag">Phytopharmaceutical Research</span>
+            <span class="skill-tag">Polyherbal Formulation</span>
+            <span class="skill-tag">Data Analysis & Interpretation</span>
+          </div>
+        </div>
+
+        <div class="card" data-aos="fade-up" data-aos-delay="300">
+          <div class="skill-category-title">
+            <i class="fa-solid fa-scale-balanced" style="color: var(--primary-dark);"></i> Regulatory Affairs & Pharmaceutical Sciences
+          </div>
+          <div class="skills-tag-group">
+            <span class="skill-tag">Regulatory Documentation</span>
+            <span class="skill-tag">Pharmaceutical Regulation Principles</span>
+            <span class="skill-tag">Regulatory Compliance</span>
+            <span class="skill-tag">Medicinal Chemistry Fundamentals</span>
+            <span class="skill-tag">Pharmaceutics & Formulations</span>
+            <span class="skill-tag">Pharmacovigilance Basics</span>
+            <span class="skill-tag">Scientific Writing</span>
+          </div>
+        </div>
+
+        <div class="card" data-aos="fade-up" data-aos-delay="400">
+          <div class="skill-category-title">
+            <i class="fa-solid fa-sliders" style="color: var(--accent);"></i> Analytical & AI Tools
+          </div>
+          <div class="skills-tag-group">
+            <span class="skill-tag">AI-Driven Healthcare Tools</span>
+            <span class="skill-tag">GraphPad Prism Data Analysis</span>
+            <span class="skill-tag">MS Excel (VLOOKUP, Pivot Tables)</span>
+            <span class="skill-tag">Canva & Presentation</span>
+            <span class="skill-tag">AI Platforms (ChatGPT, Gemini, Claude)</span>
+            <span class="skill-tag">Analytical Thinking</span>
+            <span class="skill-tag">Attention to Detail</span>
+            <span class="skill-tag">Problem Solving</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="education">
+      <h2 class="section-title" data-aos="fade-right">Education</h2>
+      <p class="section-subtitle" data-aos="fade-right" data-aos-delay="100">Academic progression in pharmaceutical sciences and regulatory affairs.</p>
+
+      <div class="card" data-aos="fade-up" data-aos-duration="800">
+        <div class="timeline">
+          <div class="timeline-item">
+            <div class="timeline-dot"></div>
+            <h3 class="timeline-title">Master of Pharmacy (M.Pharm) — Regulatory Affairs</h3>
+            <div class="timeline-company">Vishnu Institute of Pharmaceutical Education & Research (VIPER)</div>
+            <div class="timeline-date">2026 – Present</div>
+            <p style="font-size: 0.9rem; color: var(--text-muted);">
+              <strong>Status:</strong> Currently Pursuing
+            </p>
+          </div>
+
+          <div class="timeline-item">
+            <div class="timeline-dot"></div>
+            <h3 class="timeline-title">Bachelor of Pharmacy (B.Pharm)</h3>
+            <div class="timeline-company">Vishnu Institute of Pharmaceutical Education & Research (VIPER)</div>
+            <div class="timeline-date">2022 – 2026 | Completed</div>
+            <p style="font-size: 0.9rem; color: var(--text-main); margin-bottom: 0.25rem;">
+              <strong>Affiliated to:</strong> Jawaharlal Nehru Technological University (JNTU)
+            </p>
+            <p style="font-size: 0.9rem; color: var(--primary); font-weight: 600;">
+              <strong>Academic Performance:</strong> First Class with Distinction
+            </p>
+          </div>
+
+          <div class="timeline-item">
+            <div class="timeline-dot"></div>
+            <h3 class="timeline-title">Intermediate (BiPC)</h3>
+            <div class="timeline-company">Alphores Junior College</div>
+            <div class="timeline-date">2020 – 2022 | Completed</div>
+          </div>
+
+          <div class="timeline-item">
+            <div class="timeline-dot"></div>
+            <h3 class="timeline-title">CBSE Class X</h3>
+            <div class="timeline-company">Jyothishmathi Academy</div>
+            <div class="timeline-date">2020 | Completed</div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="achievements">
+      <h2 class="section-title" data-aos="fade-right">Achievements & Recognition</h2>
+      <p class="section-subtitle" data-aos="fade-right" data-aos-delay="100">Academic milestones and research accomplishments.</p>
+
+      <div class="grid-2">
+        <div class="card" data-aos="fade-up" data-aos-delay="100">
+          <ul class="achievement-list">
+            <li>
+              <div class="achievement-icon"><i class="fa-solid fa-file-invoice"></i></div>
+              <div>
+                <strong>Published Indian Patent Application (IN202641093461 A1)</strong>
+                <p style="font-size: 0.85rem; color: var(--text-muted); margin-top: 0.1rem;">Co-Inventor for an official patent published by the Indian Patent Office on Aug 7, 2026, evaluating polyherbal neurostimulant and cognitive-enhancing effects.</p>
+              </div>
+            </li>
+            <li>
+              <div class="achievement-icon"><i class="fa-solid fa-ranking-star"></i></div>
+              <div>
+                <strong>TG PGECET 2026</strong>
+                <p style="font-size: 0.85rem; color: var(--text-muted); margin-top: 0.1rem;">Rank 163 in state-level postgraduate pharmacy entrance.</p>
+              </div>
+            </li>
+            <li>
+              <div class="achievement-icon"><i class="fa-solid fa-award"></i></div>
+              <div>
+                <strong>B.Pharm Academic Achievement</strong>
+                <p style="font-size: 0.85rem; color: var(--text-muted); margin-top: 0.1rem;">Graduated with First Class with Distinction from JNTU affiliated VIPER.</p>
+              </div>
+            </li>
+          </ul>
+        </div>
+
+        <div class="card" data-aos="fade-up" data-aos-delay="200">
+          <ul class="achievement-list">
+            <li>
+              <div class="achievement-icon"><i class="fa-solid fa-trophy"></i></div>
+              <div>
+                <strong>Pharma Quiz Runner-up</strong>
+                <p style="font-size: 0.85rem; color: var(--text-muted); margin-top: 0.1rem;">National Pharmacy Week 2025 competition runner-up.</p>
+              </div>
+            </li>
+            <li>
+              <div class="achievement-icon"><i class="fa-solid fa-user-graduate"></i></div>
+              <div>
+                <strong>Campus Recruitment Training</strong>
+                <p style="font-size: 0.85rem; color: var(--text-muted); margin-top: 0.1rem;">Winner of the Campus Recruitment Training (CRT) Programme.</p>
+              </div>
+            </li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <section>
+      <h2 class="section-title" data-aos="fade-right">Professional Interests</h2>
+      <p class="section-subtitle" data-aos="fade-right" data-aos-delay="100">Core areas of focus across healthcare, regulatory, and technical domains.</p>
+
+      <div class="interests-grid" data-aos="fade-up" data-aos-duration="800">
+        <div class="interest-card">
+          <i class="fa-solid fa-hospital-user"></i>
+          <span>Healthcare Operations</span>
+        </div>
+        <div class="interest-card">
+          <i class="fa-solid fa-scale-balanced"></i>
+          <span>Regulatory Affairs</span>
+        </div>
+        <div class="interest-card">
+          <i class="fa-solid fa-robot"></i>
+          <span>AI-Driven Healthcare Tools</span>
+        </div>
+        <div class="interest-card">
+          <i class="fa-solid fa-vial-circle-check"></i>
+          <span>Pharmaceutical Research</span>
+        </div>
+        <div class="interest-card">
+          <i class="fa-solid fa-shield-virus"></i>
+          <span>Pharmacovigilance</span>
+        </div>
+        <div class="interest-card">
+          <i class="fa-solid fa-file-medical"></i>
+          <span>Regulatory Compliance</span>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <section class="connect-section" id="connect">
+    <div class="container" data-aos="fade-up" data-aos-duration="800">
+      <div class="thanks-badge">
+        <i class="fa-solid fa-heart"></i> Thanks for visiting!
+      </div>
+      <h2 style="font-size: 1.85rem; margin-bottom: 0.5rem; color: var(--secondary);">Let's Connect</h2>
+      <p style="font-size: 0.98rem; color: var(--text-muted); max-width: 620px; margin: 0 auto; line-height: 1.65;">
+        Thank you for reviewing my profile! I am passionate about bridging pharmaceutical sciences with regulatory compliance, healthcare operations, and AI-driven healthcare tools. Feel free to reach out via email or connect on LinkedIn to explore collaborative opportunities.
+      </p>
+      <div class="connect-buttons">
+        <a href="mailto:chiguralavaishnavi@gmail.com" class="btn btn-primary"><i class="fa-solid fa-envelope"></i> Email Me</a>
+        <a href="https://www.linkedin.com/in/chiguralavaishnavi-072041283" target="_blank" class="btn btn-outline"><i class="fa-brands fa-linkedin"></i> LinkedIn ↗</a>
+      </div>
+    </div>
+  </section>
+
+  <footer>
+    <div class="container">
+      <p>&copy; 2026 Vaishnavi Chigurala. All rights reserved.</p>
+    </div>
+  </footer>
+
+  <script src="https://unpkg.com/aos@2.3.1/dist/aos.js"></script>
+  <script>
+    AOS.init({
+      duration: 700,
+      easing: 'ease-out-cubic',
+      once: true,
+      offset: 80
+    });
+  </script>
+
+</body>
+</html>
